@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+
+\input{info}
+
+% default packages
+\usepackage[english]{babel}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage[table]{xcolor}
+\usepackage{fullpage}
+\usepackage{titlesec}
+\usepackage{lineno}
+\usepackage{csquotes}
+\usepackage{array}
+\usepackage{etoolbox, pdfpages}
+
+\ifdefined\biblatexflag
+% for biblatex (default)
+\usepackage[backend=biber,style=nature,sorting=none,maxbibnames=11]{biblatex}
+\addbibresource{references.bib}
+\else
+% for \thebibliography (flag in info.tex)
+\patchcmd{\thebibliography}{\section *{\refname }}{\section{\refname}\label{sec:biblio}}{}{}
+\fi
+
+\newcommand{\collabletter}[1]{\includepdf[pages=-, pagecommand={\thispagestyle{empty}\rfoot{\thepage}}]{#1}\clearpage}
+
+% blank footnote for Buy America boilerplate
+% https://tex.stackexchange.com/questions/562763/footnote-without-reference
+\let\svthefootnote\thefootnote
+\newcommand\blankfootnote[1]{%
+  \begin{NoHyper}
+    \let\thefootnote\relax\footnotetext{#1}%
+    \let\thefootnote\svthefootnote%
+  \end{NoHyper}
+}
+
+\pdfminorversion=7
+
+\setlength{\pdfpagewidth}{8.5in}
+\setlength{\pdfpageheight}{11in}
+\setlength{\parskip}{0pt}
+
+\titlespacing*{\section}{0pt}{0pt}{0pt}
+\titleformat{\section}{\normalfont\fontsize{11}{15}\bfseries}{\thesection}{1em}{}
+\titlespacing*{\subsection}{0pt}{0pt}{0pt}
+\titleformat{\subsection}{\normalfont\fontsize{11}{15}\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\subsubsection}{0pt}{0pt}{0pt}
+\titleformat{\subsubsection}{\normalfont\fontsize{11}{15}\bfseries}{\thesubsubsection}{1em}{}
+
+\setlength{\baselineskip}{13pt}
+
+\input{packages}
+
+\input{base/style}
+
+\begin{document}
+% remove body header from first page
+\thispagestyle{empty}
+\hypersetup{pageanchor=false}
+% header/footer just on cover page
+\AddToShipoutPicture*{\BackgroundPic}
+\pagenumbering{gobble}
+
+\input{base/coverpage}
+\clearpage
+\hypersetup{pageanchor=true}
+
+\ifdefined\tocflag
+\thispagestyle{empty}
+\tableofcontents
+\clearpage
+\fi
+\pagenumbering{arabic}
+
+\thispagestyle{fancy}
+% lengths need to be defined here or gets overwritten by \thispagestyle{empty} above
+\setlength{\headheight}{19.7478pt}
+\setlength{\headsep}{4pt}
+\newlength{\nsfoffset}
+\setlength{\nsfoffset}{\headheight}
+\addtolength{\nsfoffset}{\baselineskip}
+
+\ifdefined\linenoflag
+\linenumbers
+\fi
+
+% to host your content
+\input{content}
+
+\clearpage
+% required appendices
+\appendix
+
+\input{biblio}
+\clearpage
+
+\section{Facilities \& Other Resources}\label{sec:facilities}
+% no limit
+\input{facilities}
+
+\section{Equipment}\label{sec:equipment}
+% no limit
+\input{equipment}
+
+\clearpage
+\section{Data Management and Sharing Plan}\label{sec:dataplan}
+% 2 pages max
+\input{dataplan}
+
+\clearpage
+\section{Synergistic Activities}\label{sec:synergy}
+% 1 page max, optional
+\input{synergy}
+
+\clearpage
+\section{Transparency of Foreign Connections}
+% Transparency of Foreign Connections: not required for national labs, DOE says we may omit the appendix in its entirety or use the boilerplate below
+The applicant institution is a U.S. National Laboratory and is thus exempt from disclosure. There are no subrecipients.
+
+\clearpage
+\section{Other Attachments}\label{sec:other}
+\input{other}
+
+\end{document}
+
