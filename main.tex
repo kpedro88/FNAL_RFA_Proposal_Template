@@ -26,6 +26,7 @@
 \fi
 
 \newcommand{\collabletter}[1]{\includepdf[pages=-, pagecommand={\thispagestyle{empty}\rfoot{\thepage}}]{#1}\clearpage}
+\newcommand{\foreigndisclosure}[1]{\collabletter{#1}}
 
 % blank footnote for Buy America boilerplate
 % https://tex.stackexchange.com/questions/562763/footnote-without-reference
@@ -98,30 +99,29 @@
 \clearpage
 
 \section{Facilities \& Other Resources}\label{sec:facilities}
-% no limit
+% 0.5 page max
 \input{facilities}
 
 \section{Equipment}\label{sec:equipment}
-% no limit
+% 0.5 page max
 \input{equipment}
 
 \clearpage
 \section{Data Management and Sharing Plan}\label{sec:dataplan}
-% 2 pages max
+% no limit
 \input{dataplan}
 
 \clearpage
 \section{Synergistic Activities}\label{sec:synergy}
-% 1 page max, optional
+% 1 page max per senior key/personnel, optional
 \input{synergy}
 
 \clearpage
 \section{Transparency of Foreign Connections}
-% Transparency of Foreign Connections: not required for national labs, DOE says we may omit the appendix in its entirety or use the boilerplate below
-The applicant institution is a U.S. National Laboratory and is thus exempt from disclosure. There are no subrecipients.
+\input{foreign}
 
 \clearpage
-\section{Other Attachments}\label{sec:other}
+\section{Other Attachment}\label{sec:other}
 \input{other}
 
 \end{document}
